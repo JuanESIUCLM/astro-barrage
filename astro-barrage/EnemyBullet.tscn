@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://ohyaxprdh6yi"]
+
+[ext_resource type="Script" uid="uid://c75dm4cb7i3eo" path="res://enemy_bullet.gd" id="1_kpqax"]
+[ext_resource type="Texture2D" uid="uid://blhj6jrvmfygm" path="res://SpaceShooterRedux/PNG/Lasers/laserRed01.png" id="2_hlv73"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qqqwf"]
+size = Vector2(10, 54)
+
+[node name="EnemyBullet" type="Area2D"]
+collision_layer = 8
+script = ExtResource("1_kpqax")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_hlv73")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_qqqwf")

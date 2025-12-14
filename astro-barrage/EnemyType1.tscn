@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://b0ta3aqdxoa7s"]
+
+[ext_resource type="Texture2D" uid="uid://cg63173kv0a6b" path="res://SpaceShooterRedux/PNG/Enemies/enemyBlack1.png" id="1_hvtb3"]
+[ext_resource type="Script" uid="uid://buo26r8k802r6" path="res://enemy_type_1.gd" id="1_rve5a"]
+[ext_resource type="PackedScene" uid="uid://ohyaxprdh6yi" path="res://EnemyBullet.tscn" id="2_4u5lf"]
+[ext_resource type="AudioStream" uid="uid://bck7x7o3lp11g" path="res://audio/Digital_SFX_Set/laser6.mp3" id="4_re4li"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rve5a"]
+size = Vector2(92, 82)
+
+[node name="EnemyType1" type="Area2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_rve5a")
+bullet_scene = ExtResource("2_4u5lf")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_hvtb3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_rve5a")
+
+[node name="ShootSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_re4li")

@@ -1,0 +1,94 @@
+[gd_scene load_steps=19 format=3 uid="uid://bjowku1b5663e"]
+
+[ext_resource type="Script" uid="uid://cyjwu3yut7y6s" path="res://enemies_stage.gd" id="1_288oe"]
+[ext_resource type="Texture2D" uid="uid://n8ou8mvsxxoj" path="res://SpaceShooterRedux/Backgrounds/black.png" id="1_fcxat"]
+[ext_resource type="Script" uid="uid://b3d16ljdrohlx" path="res://player.gd" id="2_iymti"]
+[ext_resource type="Texture2D" uid="uid://d3hxn5r10nqsx" path="res://SpaceShooterRedux/PNG/playerShip2_orange.png" id="2_ouh08"]
+[ext_resource type="PackedScene" uid="uid://lwuqc6txiyxx" path="res://PlayerBullet.tscn" id="3_l3d80"]
+[ext_resource type="Script" uid="uid://d2aoeise027wv" path="res://enemy_spawner.gd" id="5_5p8sj"]
+[ext_resource type="AudioStream" uid="uid://bm3bn4xo324sc" path="res://audio/Digital_SFX_Set/laser2.mp3" id="6_153y7"]
+[ext_resource type="PackedScene" uid="uid://b0ta3aqdxoa7s" path="res://EnemyType1.tscn" id="6_rqvk3"]
+[ext_resource type="AudioStream" uid="uid://dj4hk3kc3xpw0" path="res://audio/Digital_SFX_Set/781095__saangosu__videogame-sci-fi-digital-damage-efect.wav" id="7_n7n2t"]
+[ext_resource type="PackedScene" uid="uid://oktfqsj5y1l4" path="res://EnemyType2.tscn" id="7_oaamc"]
+[ext_resource type="PackedScene" uid="uid://cy7v1puuoiprc" path="res://EnemyType3.tscn" id="8_288oe"]
+[ext_resource type="Script" uid="uid://cg04h7eyx0msj" path="res://ui.gd" id="9_oaamc"]
+[ext_resource type="AudioStream" uid="uid://dt83cn45xpucd" path="res://audio/EnemiesStage/Orbital-Colossus.ogg" id="11_rsqnl"]
+[ext_resource type="FontFile" uid="uid://dvpsljk66w2sc" path="res://SpaceShooterRedux/Bonus/kenvector_future.ttf" id="12_vk3yy"]
+[ext_resource type="AudioStream" uid="uid://c30ryqj2hw5vn" path="res://audio/Digital_SFX_Set/376318__jimhancock__tada.wav" id="14_53quh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iymti"]
+size = Vector2(111, 77)
+
+[sub_resource type="FontVariation" id="FontVariation_53quh"]
+base_font = ExtResource("12_vk3yy")
+
+[sub_resource type="FontVariation" id="FontVariation_vk3yy"]
+base_font = ExtResource("12_vk3yy")
+
+[node name="EnemiesStage" type="Node2D"]
+script = ExtResource("1_288oe")
+
+[node name="Background" type="TextureRect" parent="."]
+offset_right = 256.0
+offset_bottom = 256.0
+texture = ExtResource("1_fcxat")
+
+[node name="Player" type="Area2D" parent="."]
+position = Vector2(600, 303)
+collision_mask = 12
+script = ExtResource("2_iymti")
+bullet_scene = ExtResource("3_l3d80")
+
+[node name="Sprite" type="Sprite2D" parent="Player"]
+texture = ExtResource("2_ouh08")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_iymti")
+
+[node name="ShootSound" type="AudioStreamPlayer2D" parent="Player"]
+stream = ExtResource("6_153y7")
+
+[node name="PlayerBullets" type="Node2D" parent="."]
+
+[node name="EnemyBullets" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="EnemySpawner" type="Node" parent="."]
+script = ExtResource("5_5p8sj")
+enemy_type1_scene = ExtResource("6_rqvk3")
+enemy_type2_scene = ExtResource("7_oaamc")
+enemy_type3_scene = ExtResource("8_288oe")
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("9_oaamc")
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+offset_left = 960.0
+offset_right = 1000.0
+offset_bottom = 23.0
+theme_override_fonts/font = SubResource("FontVariation_53quh")
+
+[node name="HealthBar" type="ProgressBar" parent="UI"]
+visible = false
+offset_left = 100.0
+offset_right = 104.0
+offset_bottom = 27.0
+value = 100.0
+
+[node name="HealthLabel" type="Label" parent="UI"]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = SubResource("FontVariation_vk3yy")
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_rsqnl")
+autoplay = true
+
+[node name="PlayerGetDamage" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_n7n2t")
+volume_db = 7.0
+
+[node name="EasterEgg" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("14_53quh")
+volume_db = -2.0

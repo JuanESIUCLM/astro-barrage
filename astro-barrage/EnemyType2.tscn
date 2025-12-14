@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://oktfqsj5y1l4"]
+
+[ext_resource type="Script" uid="uid://c6b6avv1bh0md" path="res://enemy_type_2.gd" id="1_f4tw2"]
+[ext_resource type="Texture2D" uid="uid://dyol0s31ydf4r" path="res://SpaceShooterRedux/PNG/Enemies/enemyBlack4.png" id="2_dc3ff"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pedic"]
+size = Vector2(82, 84)
+
+[node name="EnemyType2" type="Area2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_f4tw2")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_dc3ff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pedic")

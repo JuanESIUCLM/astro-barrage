@@ -1,0 +1,66 @@
+[gd_scene load_steps=6 format=3 uid="uid://c2kdkgp6lbd82"]
+
+[ext_resource type="Script" uid="uid://bue8neeqr87ma" path="res://main_menu.gd" id="1_i26rj"]
+[ext_resource type="Texture2D" uid="uid://beg1vmpj185tg" path="res://SpaceShooterRedux/Backgrounds/3zlcw9izsqr31.png" id="2_eiy7p"]
+[ext_resource type="AudioStream" uid="uid://bwp85qrfl6jas" path="res://audio/MainMenu/Beyond-the-Frozen-Veil.ogg" id="3_h7a2f"]
+[ext_resource type="FontFile" uid="uid://dvpsljk66w2sc" path="res://SpaceShooterRedux/Bonus/kenvector_future.ttf" id="3_qoqlk"]
+
+[sub_resource type="FontVariation" id="FontVariation_iwfq2"]
+base_font = ExtResource("3_qoqlk")
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -20.0
+offset_right = -6.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i26rj")
+
+[node name="BackgroundMenu" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -915.0
+offset_top = -521.0
+offset_right = 1008.0
+offset_bottom = 565.0
+texture = ExtResource("2_eiy7p")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = -304.0
+offset_top = -162.0
+offset_right = 300.0
+offset_bottom = 167.0
+
+[node name="Title" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.64705884, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_iwfq2")
+theme_override_font_sizes/font_size = 72
+text = "ASTRO-BARRAGE"
+
+[node name="StartButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.64705884, 0, 1)
+theme_override_font_sizes/font_size = 72
+text = "START"
+
+[node name="ExitButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.64705884, 0, 1)
+theme_override_font_sizes/font_size = 72
+text = "EXIT
+"
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_h7a2f")
+autoplay = true
+
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

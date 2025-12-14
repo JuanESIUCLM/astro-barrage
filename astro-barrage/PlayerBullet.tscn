@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://lwuqc6txiyxx"]
+
+[ext_resource type="Script" uid="uid://da1rswmjyv21m" path="res://player_bullet.gd" id="1_oxuh6"]
+[ext_resource type="Texture2D" uid="uid://bl5ovhf6q8al5" path="res://SpaceShooterRedux/PNG/Lasers/laserBlue01.png" id="2_nnlih"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18yi1"]
+size = Vector2(10, 54)
+
+[node name="PlayerBullet" type="Area2D"]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_oxuh6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_nnlih")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_18yi1")

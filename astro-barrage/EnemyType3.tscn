@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://cy7v1puuoiprc"]
+
+[ext_resource type="Script" uid="uid://cahmi5msjb8u1" path="res://enemy_type_3.gd" id="1_ombit"]
+[ext_resource type="Texture2D" uid="uid://c4rw4wlbqnvei" path="res://SpaceShooterRedux/PNG/ufoRed.png" id="2_wuf1q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mmc5x"]
+radius = 47.0
+
+[node name="EnemyType3" type="Area2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_ombit")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_wuf1q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_mmc5x")
